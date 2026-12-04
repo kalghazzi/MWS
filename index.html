@@ -464,7 +464,10 @@
     document.getElementById("resultsCard").style.display = "none";
 
     const formData = new FormData();
-    formData.append("file", selectedFileBlob);
+    //formData.append("file", selectedFileBlob);
+    let filename = "recorded_video.webm";
+       if (selectedFileBlob.type.includes("mp4")){filename ="recorded_video.mp4";}
+    formData.append("file",selectedFileBlob,filename);
 
     try {
 
